@@ -13,7 +13,8 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    # windows-latest passou a trazer o Visual Studio 2026, que o node-gyp do Node 22 não reconhece.
+    runs-on: windows-2022
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
